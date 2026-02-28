@@ -1,70 +1,68 @@
-# Trader Joe's Web Scraper
+# Trader Joe's Product Scraper
 
-A Python tool to scrape Trader Joe's website for product information, pricing, and nutritional facts.
+A robust, Python-based web scraper built with Selenium to extract product information, pricing, and nutrition facts from the Trader Joe's website.
 
 ## Features
 
-- Scrapes Trader Joe's food product listings
-- Extracts product names, prices, and nutritional information including:
-  - Serving size
-  - Calories
-  - Total fat
-  - Total carbohydrates
-  - Protein
-- Outputs data to a CSV file for easy analysis
+- **Automated Data Collection:** Scrapes product names, prices, serving sizes, calories, and detailed macronutrients (Fat, Carbs, Protein).
+- **Resilient Navigation:** Handles pagination, dynamic loading, cookie consent popups, and newsletters automatically.
+- **Optimized Performance:** Uses a single browser session with efficient navigation strategies to minimize overhead.
+- **Rate Limiting:** Implements random delays to respect server load and avoid IP bans.
+- **Export to CSV:** Automatically saves data to a structured CSV file.
 
-## Requirements
+## Prerequisites
 
-- Python 3.11 or higher
-- Playwright for Python
-- Other standard Python libraries: csv, re, time
+- Python 3.8+
+- Google Chrome installed
 
 ## Installation
 
-1. Clone this repository:
-```bash
-git clone https://github.com/yourusername/trader-joes-scraper.git
-cd trader-joes-scraper
-```
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/QuantumQing/trader_joes_scraper.git
+   cd trader_joes_scraper
+   ```
 
-2. Install required packages:
-```bash
-pip install playwright
-playwright install chromium
-```
+2. Install dependencies:
+   ```bash
+   pip install -r requirements.txt
+   ```
 
 ## Usage
 
-1. Edit the configuration variables at the top of the script to adjust output location and scraping parameters:
-```python
-# Configuration variables
-OUTPUT_FILE = "trader_joes_food.csv"  # Update with your preferred output location
-max_products_to_scrape = 5  # Default is limited for testing; increase or remove limit for full scraping
-```
-
-2. Run the scraper:
+Run the scraper with default settings (scrapes all food products):
 ```bash
 python trader_joes_scraper.py
 ```
 
-3. Check the generated CSV file for the scraped data.
+### Options
 
-## Customization
+- Limit the number of products (useful for testing):
+  ```bash
+  python trader_joes_scraper.py --limit 10
+  ```
 
-- Adjust the `max_products_to_scrape` variable to control how many products to scrape (set to a higher number for full scraping)
-- Modify the `time.sleep()` delay to avoid potential rate limiting
-- Update the number of pages to scrape by changing the condition in the `while current_page_num <= 74:` loop
+- Save to a custom file:
+  ```bash
+  python trader_joes_scraper.py --output my_data.csv
+  ```
 
-## Notes
+- Run in visible browser mode (debug mode):
+  ```bash
+  python trader_joes_scraper.py --no-headless
+  ```
 
-- This scraper is designed to respect the website's structure and avoid aggressive scraping that could cause issues
-- The script handles common obstacles like cookie consent banners and newsletter popups
-- Detailed console output shows progress and any errors encountered during scraping
+## Output Format
+
+The scraper generates a CSV file with the following columns:
+- `name`: Product Name
+- `price`: Current Price
+- `serving_size_g`: Serving size in grams
+- `calories`: Calories per serving
+- `total_fat_g`: Total Fat (g)
+- `total_carbs_g`: Total Carbohydrates (g)
+- `protein_g`: Protein (g)
 
 ## Disclaimer
 
-This tool is for educational purposes only. Be sure to review Trader Joe's terms of service before use. Web scraping may be against the terms of service of some websites.
-
-## License
-
-[MIT License](LICENSE)
+This tool is for educational purposes only. Please respect the terms of service of the website you are scraping.
